@@ -1,0 +1,55 @@
+
+syntax = "proto3";
+
+package streaming;
+
+service StreamingService {
+  rpc CriarUsuario (UsuarioInput) returns (Resultado);
+  rpc ListarUsuarios (Vazio) returns (ListaResultado);
+
+  rpc CriarMusica (MusicaInput) returns (Resultado);
+  rpc ListarMusicas (Vazio) returns (ListaResultado);
+
+  rpc CriarPlaylist (PlaylistInput) returns (Resultado);
+  rpc ListarPlaylists (Vazio) returns (ListaResultado);
+
+  rpc ListarPlaylistsUsuario (IdInput) returns (ListaResultado);
+  rpc ListarMusicasPlaylist (IdInput) returns (ListaResultado);
+  rpc ListarPlaylistsMusica (IdInput) returns (ListaResultado);
+
+  rpc AdicionarMusicaPlaylist (RelacionamentoInput) returns (Resultado);
+}
+
+message Vazio {}
+
+message IdInput {
+  int32 id = 1;
+}
+
+message UsuarioInput {
+  string nome = 1;
+  int32 idade = 2;
+}
+
+message MusicaInput {
+  string nome = 1;
+  string artista = 2;
+}
+
+message PlaylistInput {
+  string nome = 1;
+  int32 usuario_id = 2;
+}
+
+message RelacionamentoInput {
+  int32 playlist_id = 1;
+  int32 musica_id = 2;
+}
+
+message Resultado {
+  string dados = 1;
+}
+
+message ListaResultado {
+  string dados = 1;
+}

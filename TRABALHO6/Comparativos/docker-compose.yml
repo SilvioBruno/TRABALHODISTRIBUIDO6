@@ -1,0 +1,45 @@
+
+services:
+  rest:
+    build: .
+    container_name: streaming-rest
+    command: uvicorn rest.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8001:8000"
+    environment:
+      DB_PATH: /app/data/rest.db
+    volumes:
+      - ./data:/app/data
+
+  graphql:
+    build: .
+    container_name: streaming-graphql
+    command: uvicorn graphql_service.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8002:8000"
+    environment:
+      DB_PATH: /app/data/graphql.db
+    volumes:
+      - ./data:/app/data
+
+  soap:
+    build: .
+    container_name: streaming-soap
+    command: python -m soap.main
+    ports:
+      - "8003:8000"
+    environment:
+      DB_PATH: /app/data/soap.db
+    volumes:
+      - ./data:/app/data
+
+  grpc:
+    build: .
+    container_name: streaming-grpc
+    command: python -m grpc_service.main
+    ports:
+      - "50051:50051"
+    environment:
+      DB_PATH: /app/data/grpc.db
+    volumes:
+      - ./data:/app/data
